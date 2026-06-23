@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+
+  /* Light theme — warm, elegant, glassmorphism */
+  --bg: 250 249 246;
+  --surface: 255 255 255;
+  --elevated: 255 255 255;
+  --border: 232 228 220;
+  --fg: 28 25 23;
+  --muted: 120 113 108;
+  --brand: 199 89 48;
+  --brand-soft: 250 235 224;
+  --accent: 16 122 87;
+  --success: 22 163 74;
+  --warning: 217 119 6;
+  --danger: 220 38 38;
+  --info: 37 99 235;
+}
+
+.dark {
+  /* Dark theme — premium black, neon highlights */
+  --bg: 13 14 17;
+  --surface: 22 24 29;
+  --elevated: 30 33 40;
+  --border: 44 48 58;
+  --fg: 237 235 230;
+  --muted: 148 153 165;
+  --brand: 244 130 84;
+  --brand-soft: 46 34 28;
+  --accent: 45 212 160;
+  --success: 52 211 153;
+  --warning: 251 191 36;
+  --danger: 248 113 113;
+  --info: 96 165 250;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv01", "cv11";
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+/* Display headings — tight, bold, characterful */
+.font-display {
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+/* Expressive serif accent helper */
+.font-accent {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+/* Themed scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 999px;
+  border: 2px solid rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--muted));
+}
+
+@layer components {
+  .glass {
+    background-color: rgb(var(--surface) / 0.72);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgb(var(--border) / 0.7);
+  }
+  .card {
+    @apply rounded-2xl bg-surface border border-border shadow-soft;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-brand {
+    @apply btn bg-brand-gradient text-white shadow-glow hover:brightness-105;
+  }
+  .btn-ghost {
+    @apply btn bg-elevated text-fg hover:bg-border/60 border border-border;
+  }
+  .input {
+    @apply w-full rounded-xl bg-elevated border border-border px-3.5 py-2.5 text-sm text-fg placeholder:text-muted outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand transition;
+  }
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wide text-muted mb-1.5;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+}
+
+/* Hide scrollbar utility for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Print: only the receipt is visible */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+  #print-area {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    color: #000;
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

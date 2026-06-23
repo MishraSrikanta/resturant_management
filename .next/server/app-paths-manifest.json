@@ -1,0 +1,14 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/page": "app/page.js",
+  "/(shell)/billing/page": "app/(shell)/billing/page.js",
+  "/(shell)/kds/page": "app/(shell)/kds/page.js",
+  "/(shell)/dashboard/page": "app/(shell)/dashboard/page.js",
+  "/(shell)/history/page": "app/(shell)/history/page.js",
+  "/(shell)/food/page": "app/(shell)/food/page.js",
+  "/(shell)/menu/page": "app/(shell)/menu/page.js",
+  "/(shell)/orders/[id]/page": "app/(shell)/orders/[id]/page.js",
+  "/(shell)/orders/page": "app/(shell)/orders/page.js",
+  "/(shell)/reports/page": "app/(shell)/reports/page.js",
+  "/(shell)/settings/page": "app/(shell)/settings/page.js"
+}
